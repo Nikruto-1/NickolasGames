@@ -27,3 +27,10 @@ test('dark hero subtitle stays readable without a background panel',()=>{
  assert.match(css,/:root\[data-theme=dark\] \.hero\.holmes-home \.hero-copy>p\{color:var\(--fg\);text-shadow:/);
  assert.match(css,/\.hero-copy>p::selection\{background:#dfb578;color:#25221f;text-shadow:none\}/);
 });
+
+test('wide lamp beam is not clipped into a rectangular panel by the pendant container',()=>{
+ const css=read('../src/components/SwingingLamp.css');
+ assert.match(css,/\.holmes-lamp\{[^}]*overflow:visible/);
+ assert.doesNotMatch(css,/\.holmes-lamp\{[^}]*overflow:hidden/);
+ assert.match(read('../src/styles/catalog.css'),/\.hero\{[^}]*overflow:hidden/);
+});
